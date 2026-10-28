@@ -1,0 +1,269 @@
+/* Phase 306 (AIWIZ-01/02): the ai-schema-wizard input's ONE scoped stylesheet.
+ *
+ * The host Tailwind build does not scan `plugins/`, so every layout rule this
+ * surface needs lives here. Every selector is rooted at `.aiwiz-input` and every
+ * class name is `aiwiz-`-prefixed; only host semantic HSL tokens and the approved
+ * fixed error red are used. The sheet never styles `body`, global inputs or the
+ * host Button, and it is injected via
+ * `injectPluginStyles('ai-schema-wizard','input',CSS)` and released on unmount
+ * (306-UI-SPEC §Plugin Styling Contract). */
+
+.aiwiz-input {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.aiwiz-input .aiwiz-intro {
+  margin: 0;
+  max-width: 65ch;
+  font-size: 14px;
+  line-height: 20px;
+  color: hsl(var(--muted-foreground));
+}
+
+/* Examples ------------------------------------------------------------------ */
+
+.aiwiz-input .aiwiz-examples {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.aiwiz-input .aiwiz-examples-label {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  color: hsl(var(--muted-foreground));
+}
+
+.aiwiz-input .aiwiz-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.aiwiz-input .aiwiz-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  padding: 8px 16px;
+  border: 1px solid hsl(var(--border));
+  border-radius: 9999px;
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-size: 12px;
+  line-height: 16px;
+  cursor: pointer;
+}
+
+.aiwiz-input .aiwiz-chip:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.aiwiz-input .aiwiz-chip:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+.aiwiz-input .aiwiz-chip svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Description field --------------------------------------------------------- */
+
+.aiwiz-input .aiwiz-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.aiwiz-input .aiwiz-label {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  color: hsl(var(--foreground));
+}
+
+.aiwiz-input .aiwiz-required {
+  color: hsl(var(--destructive));
+}
+
+.aiwiz-input .aiwiz-textarea {
+  width: 100%;
+  min-height: 120px;
+  padding: 8px 16px;
+  border: 1px solid hsl(var(--input));
+  border-radius: 8px;
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  resize: vertical;
+}
+
+.aiwiz-input .aiwiz-textarea:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+.aiwiz-input .aiwiz-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 16px;
+  color: hsl(var(--muted-foreground));
+}
+
+.aiwiz-input .aiwiz-counter-warn {
+  font-weight: 600;
+  color: #b91c1c;
+}
+
+.dark .aiwiz-input .aiwiz-counter-warn {
+  color: #f87171;
+}
+
+/* Error block --------------------------------------------------------------- */
+
+.aiwiz-input .aiwiz-error {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid hsl(var(--destructive) / 0.3);
+  border-radius: 8px;
+  background: hsl(var(--destructive) / 0.1);
+}
+
+.aiwiz-input .aiwiz-error-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  color: #b91c1c;
+  outline: none;
+}
+
+.dark .aiwiz-input .aiwiz-error-title {
+  color: #f87171;
+}
+
+.aiwiz-input .aiwiz-error-title svg {
+  width: 16px;
+  height: 16px;
+}
+
+.aiwiz-input .aiwiz-error-body {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: hsl(var(--foreground));
+}
+
+.aiwiz-input .aiwiz-error-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Pending row --------------------------------------------------------------- */
+
+.aiwiz-input .aiwiz-pending {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.aiwiz-input .aiwiz-pending-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  color: hsl(var(--foreground));
+}
+
+.aiwiz-input .aiwiz-pending-body {
+  margin: 0;
+  font-size: 12px;
+  line-height: 16px;
+  color: hsl(var(--muted-foreground));
+}
+
+.aiwiz-input .aiwiz-spinner {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  color: hsl(var(--muted-foreground));
+}
+
+/* Action row ---------------------------------------------------------------- */
+
+.aiwiz-input .aiwiz-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.aiwiz-input .aiwiz-notice {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+  font-size: 12px;
+  line-height: 16px;
+  color: hsl(var(--muted-foreground));
+  overflow-wrap: anywhere;
+}
+
+/* Styles-refused fallback --------------------------------------------------- */
+
+.aiwiz-input .aiwiz-styles-refused {
+  padding: 16px;
+  border: 1px solid hsl(var(--border));
+  border-radius: 8px;
+  background: hsl(var(--muted));
+  font-size: 14px;
+  line-height: 20px;
+  color: hsl(var(--foreground));
+}
+
+/* Motion (only when motion is welcome) -------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .aiwiz-input .aiwiz-spinner {
+    animation: aiwiz-spin 1s linear infinite;
+  }
+}
+
+@keyframes aiwiz-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Small screens: chips wrap freely, the action row stacks in DOM order ------ */
+
+@media (max-width: 480px) {
+  .aiwiz-input .aiwiz-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .aiwiz-input .aiwiz-error-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

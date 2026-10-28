@@ -1,0 +1,35 @@
+name = "ai-schema-wizard"
+version = "1.0.0"
+author = "IndraMesh"
+license = "Apache-2.0"
+api_version = "1.0.0"
+# Phase 306 (AIWIZ-01): the plugin serves its own schema-generation API through
+# the Core route-injection contract and binds into the wizard through the
+# `schemaWizardEntries` frontend contribution. No task_type/connector/database
+# capability — Core keeps the atomic write.
+capabilities = ["api_routes"]
+module = "module"
+# CLEAN-03 / Carry-05: active on first discovery — AI generation is a
+# first-party entry beside templates and the manual form, gated further by the
+# generation permission and the LLM availability check.
+active_by_default = true
+# Phase 318: the plugin only works with a configured Core LLM client and hides
+# its AI actions without one. The Plugins admin page shows the Core's LLM status
+# next to the plugin and the installer prints the remedy, so an active plugin
+# with no LLM is no longer silently empty.
+requires_llm = true
+
+[frontend]
+# The registration bundle (schemaWizardEntries), produced by the plugin's own
+# Vite build.
+bundle = "static/ai-schema-wizard.js"
+extension_points = ["schemaWizardEntries"]
+
+# Phase 306 (D-09/D-10): the plugin's OWN generation permission, independent of
+# `schema-templates:create`. Default grants are insert-only (Administrator and
+# Editor, never Viewer); a later administrative revoke is never restored.
+[[permissions]]
+resource = "ai-schema-wizard"
+action = "generate"
+description = "Generate schema drafts with AI through the ai-schema-wizard plugin."
+default_roles = ["Administrator", "Editor"]
