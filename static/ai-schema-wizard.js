@@ -1,7 +1,7 @@
 import { Button as e, FormField as t, LucideIcon as n, SelectInput as r, api as i, injectPluginStyles as a, usePluginTranslation as o } from "@indramesh/plugin-api";
 import { useEffect as s, useMemo as c, useRef as l, useState as u } from "react";
 import { jsx as d, jsxs as f } from "react/jsx-runtime";
-//#region ../plugins/ai-schema-wizard/frontend/locales/en.json
+// ../plugins/ai-schema-wizard/frontend/locales/en.json
 var p = {
 	"entry.label": "Generate with AI",
 	"entry.description": "Describe your schema in natural language and let AI generate the structure.",
@@ -483,8 +483,7 @@ function I({ requestScope: e, send: t, persist: n, onEvent: r } = {}) {
 		isPending: a
 	};
 }
-//#endregion
-//#region ../plugins/ai-schema-wizard/frontend/SchemaWizardInput.jsx
+// ../plugins/ai-schema-wizard/frontend/SchemaWizardInput.jsx
 var L = "ai-schema-wizard";
 function R() {
 	let { i18n: e } = o(L);
@@ -721,17 +720,16 @@ function z({ inputState: p = null, onInputStateChange: m, hasDraft: h = !1, requ
 		]
 	});
 }
-//#endregion
-//#region ../plugins/ai-schema-wizard/frontend/index.jsx
-var B = "ai-schema-wizard", V = "ai-schema-wizard:generate";
-async function H() {
+// ../plugins/ai-schema-wizard/frontend/index.jsx
+var B = "ai-schema-wizard";
+async function V() {
 	try {
 		return (await i.get(C))?.data?.available === !0;
 	} catch {
 		return !1;
 	}
 }
-var U = {
+var H = {
 	translations: {
 		en: p,
 		de: m,
@@ -746,10 +744,9 @@ var U = {
 		description: "Describe your schema in natural language and let AI generate the structure.",
 		descriptionKey: "entry.description",
 		icon: "sparkles",
-		permission: V,
-		isAvailable: H,
+		permission: "ai-schema-wizard:generate",
+		isAvailable: V,
 		component: z
 	}]
 };
-//#endregion
-export { B as PLUGIN_NAME, U as default };
+export { B as PLUGIN_NAME, H as default };

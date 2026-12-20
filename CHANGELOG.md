@@ -5,7 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.0.1] - 2026-12-17
+
+### Changed
+
+- The committed browser bundle is rebuilt with the current build toolchain (Vite 8.4.4, React 19.3.1); there is no functional change.
 
 ## [1.0.0] - 2026-11-01
 
